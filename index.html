@@ -30,7 +30,7 @@ function toggleFullscreen() {
     }
 }
 
-const hasVK = typeof vkBridge !== 'undefined';
+const hasVK = typeof vkBridge !== 'undefined' && window.location.search.includes('vk_app_id');
 
 let isGamePaused = false;
 
