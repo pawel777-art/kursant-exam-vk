@@ -113,10 +113,10 @@ function getTotalProgress() {
 
 const MEDALS = [
     { id: 'sergeant', title: 'Младший командир', desc: 'Достичь звания Сержант (4500+ баллов)', check: () => saveData.score >= 4500 },
-    { id: 'lieutenant', title: 'Выпускник ВКС', desc: 'Дослужиться до Лейтенанта (24000+ баллов)', check: () => saveData.score >= 24000 },
+    { id: 'lieutenant', title: 'Выпускник', desc: 'Дослужиться до Лейтенанта (24000+ баллов)', check: () => saveData.score >= 24000 },
     { id: 'sniper', title: 'Снайпер знаний', desc: 'Собрать серию из 15 верных ответов подряд', check: () => saveData.bestStreak >= 15 },
     { id: 'excellent', title: 'Отличник учёбы', desc: 'Изучить на 100% любую из 5 дисциплин', check: () => ['tactics', 'vpp', 'fire', 'ustav', 'eng'].some(id => saveData.stats[id].passedTickets.length >= QUESTIONS_DB[id].length) },
-    { id: 'master', title: 'Академик ВКС', desc: 'Освоить 100% всего курса (все 135 билетов)', check: () => getTotalProgress().pct === 100 }
+    { id: 'master', title: 'Академик', desc: 'Освоить 100% всего курса (все 135 билетов)', check: () => getTotalProgress().pct === 100 }
 ];
 
 function getEarnedMedals() { return MEDALS.filter(m => m.check()); }
@@ -998,7 +998,7 @@ function draw() {
         const acc = totalDone ? Math.round((totalOk / totalDone) * 100) : 0;
 
         ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 28px Segoe UI';
-        ctx.fillText('ОФИЦЕРСКАЯ КНИЖКА КУРСАНТА ВКС РФ', W / 2, 88);
+        ctx.fillText('ОФИЦЕРСКАЯ КНИЖКА КУРСАНТА', W / 2, 88);
 
         ctx.fillStyle = '#1f2b21'; ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.roundRect(70, 110, 420, 275, 14); ctx.fill(); ctx.stroke();
